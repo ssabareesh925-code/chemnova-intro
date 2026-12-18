@@ -3,214 +3,174 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#070b0b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CHEMNOVA X | CYBER DEMONS</title>
 <style>
 :root{
---bg:#070b0b;--panel:#101a19;
---cyan:#55ead2;--green:#b8ed77;
---gold:#d9bd79;--white:#f4fff9;
---muted:#a9bbb4;
+ --cyan:#58f2d8;
+ --green:#c5f27d;
+ --gold:#e4c785;
+ --bg:#050a0b;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
-background:var(--bg);color:var(--white);
-font-family:Segoe UI,Arial,sans-serif;
-overflow-x:hidden
+ background:var(--bg);
+ color:white;
+ font-family:Segoe UI,Arial,sans-serif;
+ overflow:hidden;
 }
 #particles{
-position:fixed;inset:0;width:100%;height:100%;
-z-index:-2
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:0;pointer-events:none
 }
-body:before{
-content:"";position:fixed;inset:0;z-index:-1;
-background:
-radial-gradient(ellipse at 20% 20%,#15534a40,transparent 45%),
-radial-gradient(ellipse at 80% 75%,#829f3020,transparent 40%);
-pointer-events:none
+.scene{
+ position:absolute;inset:0;
+ display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ padding:35px;
+ opacity:0;visibility:hidden;
+ transform:scale(1.06);
+ transition:opacity 1.2s ease,transform 1.5s ease,visibility 1.2s;
+ background:
+ radial-gradient(ellipse at center,#14332c 0%,#091312 48%,#040708 100%);
+ overflow:hidden;
 }
-nav{
-position:fixed;top:0;width:100%;z-index:10;
-display:flex;justify-content:space-between;
-align-items:center;padding:20px 7%;
-background:#070b0bd9;
-backdrop-filter:blur(15px);
-border-bottom:1px solid #ffffff15
+.scene.active{
+ opacity:1;visibility:visible;transform:scale(1);
+ z-index:2
 }
-.logo{font-weight:900;letter-spacing:4px}
-.logo span{color:var(--cyan)}
-nav a{text-decoration:none;color:#c8d8d1}
-.links{display:flex;gap:25px;font-size:12px;letter-spacing:2px}
-.links a:hover{color:var(--green)}
-.hero{
-min-height:100vh;display:flex;
-align-items:center;justify-content:center;
-text-align:center;padding:120px 20px;
-position:relative;overflow:hidden
+.scene:before{
+ content:"";position:absolute;
+ width:70vw;height:70vw;max-width:850px;max-height:850px;
+ border:1px solid #58f2d820;border-radius:50%;
+ box-shadow:0 0 100px #58f2d810,inset 0 0 100px #58f2d810;
+ animation:rotate 45s linear infinite
 }
-.orbit{
-position:absolute;width:650px;height:650px;
-border:1px solid #55ead21c;border-radius:50%;
-box-shadow:0 0 100px #55ead211;
-animation:spin 45s linear infinite
+.scene:after{
+ content:"";position:absolute;
+ width:55vw;height:55vw;max-width:650px;max-height:650px;
+ border:1px dashed #e4c78530;border-radius:50%;
+ animation:rotate 35s linear infinite reverse
 }
-.orbit:before{
-content:"";position:absolute;inset:55px;
-border:1px dashed #b8ed7740;border-radius:50%
+@keyframes rotate{to{transform:rotate(360deg)}}
+.content{position:relative;z-index:3;max-width:1050px}
+.kicker{
+ color:var(--cyan);
+ letter-spacing:7px;font-size:12px;
+ font-weight:800;text-transform:uppercase;
+ margin-bottom:25px
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-content{position:relative;z-index:1}
-.eyebrow{
-color:var(--cyan);letter-spacing:6px;
-font-size:12px;font-weight:bold
+h1{
+ font-size:clamp(55px,11vw,130px);
+ line-height:.95;letter-spacing:-6px;
+ font-weight:950;
 }
-.hero h1{
-font-size:clamp(55px,11vw,145px);
-font-weight:950;letter-spacing:-7px;
-line-height:1;margin:28px 0;
-text-shadow:0 0 60px #55ead225
+.gradient{
+ display:block;
+ background:linear-gradient(100deg,#fff,var(--cyan),var(--green));
+ -webkit-background-clip:text;
+ background-clip:text;color:transparent
 }
-.hero h1 span{
-display:block;
-background:linear-gradient(100deg,#fff,var(--cyan),var(--green));
-background-clip:text;-webkit-background-clip:text;
-color:transparent
+h2{font-size:clamp(34px,6vw,75px);margin:20px 0}
+p{
+ color:#b9cbc4;line-height:1.9;
+ font-size:clamp(13px,1.6vw,17px);
+ max-width:750px;margin:20px auto
 }
-.hero-sub{
-letter-spacing:5px;font-size:clamp(11px,2vw,17px);
-color:#c1d4cb
+.gold{color:var(--gold)}
+.line{
+ width:100px;height:2px;
+ background:var(--cyan);margin:30px auto
 }
-.hero p{
-max-width:650px;margin:28px auto;
-color:var(--muted);line-height:1.9
+.large{
+ font-size:clamp(22px,4vw,45px);
+ font-weight:800;letter-spacing:4px
 }
-.btn{
-display:inline-block;padding:16px 30px;
-background:linear-gradient(110deg,var(--cyan),var(--green));
-color:#06100c;text-decoration:none;
-font-weight:900;letter-spacing:2px;
-border:0;cursor:pointer;
-transition:.3s
-}
-.btn:hover{transform:translateY(-5px);box-shadow:0 10px 40px #55ead244}
-.btn-outline{
-background:transparent;border:1px solid var(--cyan);
-color:var(--white);margin-left:10px
-}
-section{padding:110px 7%}
-.heading{text-align:center;margin-bottom:55px}
-.heading small{color:var(--cyan);letter-spacing:5px}
-.heading h2{
-font-size:clamp(32px,5vw,60px);
-margin:15px 0;letter-spacing:-2px
-}
-.heading p{color:var(--muted);line-height:1.8}
-.welcome{background:linear-gradient(120deg,#12201d,#0b1112)}
-.welcome-card{
-max-width:1050px;margin:auto;padding:55px;
-border:1px solid #55ead248;
-background:linear-gradient(135deg,#172622,#0b1112);
-position:relative
-}
-.welcome-card h2{font-size:36px;margin:20px 0}
-.welcome-card p{color:#c2d2cb;line-height:2}
-.signature{margin-top:28px;color:var(--gold);font-weight:bold}
-.domains{
-display:grid;grid-template-columns:repeat(5,1fr);
-gap:15px;max-width:1300px;margin:auto
-}
-.domain{
-padding:28px 20px;min-height:235px;
-background:linear-gradient(150deg,#172522,#0c1213);
-border:1px solid #ffffff18;
-transition:.35s;position:relative;overflow:hidden
-}
-.domain:hover{
-transform:translateY(-10px);
-border-color:var(--cyan);
-box-shadow:0 15px 45px #0008
-}
-.domain small{color:var(--cyan);letter-spacing:3px}
-.domain h3{margin:35px 0 15px;font-size:20px}
-.domain p{color:var(--muted);font-size:13px;line-height:1.8}
-.team{background:#0b1112}
-.team-title{text-align:center;margin-bottom:45px}
-.team-title h2{
-font-size:clamp(40px,7vw,85px);
-color:var(--gold);letter-spacing:8px
-}
-.team-title p{color:var(--muted);letter-spacing:4px}
-.members{
-max-width:1100px;margin:auto;
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:15px
+.team-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-top:30px
 }
 .member{
-display:flex;align-items:center;gap:16px;
-padding:24px;background:#111b1a;
-border:1px solid #ffffff16;
-transition:.3s
+ background:#ffffff09;
+ border:1px solid #58f2d84a;
+ padding:20px 12px;
+ backdrop-filter:blur(10px)
 }
-.member:hover{border-color:var(--cyan);transform:translateY(-5px)}
-.avatar{
-width:48px;height:48px;flex-shrink:0;
-display:grid;place-items:center;
-border:1px solid var(--cyan);
-color:var(--cyan);font-weight:900
+.member h3{font-size:17px;margin-bottom:8px}
+.member small{color:#a9c0b6;font-size:11px}
+.faculty{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-top:40px
 }
-.member h3{font-size:16px;margin-bottom:6px}
-.member p{font-size:11px;color:var(--muted);line-height:1.6}
-.credits{
-max-width:1050px;margin:55px auto 0;
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:15px
+.faculty div{
+ padding:25px 12px;
+ border-top:2px solid var(--gold);
+ background:#ffffff0b
 }
-.credit{
-padding:25px;text-align:center;
-background:#111a19;border-top:2px solid var(--gold)
+.faculty small{
+ display:block;color:var(--cyan);
+ letter-spacing:2px;margin-bottom:15px
 }
-.credit small{
-display:block;color:var(--cyan);
-letter-spacing:3px;margin-bottom:12px
+.domain-grid{
+ display:grid;grid-template-columns:repeat(5,1fr);
+ gap:12px;margin-top:35px
 }
-.launch{
-text-align:center;
-background:radial-gradient(ellipse,#15342d,#080d0e 70%)
+.domain{
+ border:1px solid #58f2d844;
+ background:#ffffff09;
+ padding:22px 10px;
+ min-height:140px;
+ display:flex;flex-direction:column;
+ justify-content:center
 }
-.launch h2{
-font-size:clamp(45px,8vw,95px);
-margin:25px 0;letter-spacing:-4px
+.domain b{color:var(--cyan);font-size:14px}
+.domain span{margin-top:12px;font-size:13px}
+.launch-button{
+ display:inline-block;
+ padding:19px 38px;
+ margin-top:30px;
+ background:linear-gradient(100deg,var(--cyan),var(--green));
+ color:#06100d;
+ text-decoration:none;font-weight:950;
+ letter-spacing:3px;
+ transition:.3s
 }
-.launch p{color:var(--muted);line-height:1.9}
-.launch .btn{margin-top:30px}
-footer{
-padding:40px 15px;text-align:center;
-border-top:1px solid #ffffff15;
-color:var(--muted);font-size:12px;
-letter-spacing:2px;line-height:2
+.launch-button:hover{transform:scale(1.08);box-shadow:0 0 45px #58f2d866}
+.progress{
+ position:fixed;bottom:0;left:0;
+ height:3px;width:0;
+ background:linear-gradient(90deg,var(--cyan),var(--green));
+ z-index:20
 }
-footer strong{color:var(--gold)}
-.reveal{
-opacity:0;transform:translateY(35px);
-transition:all .8s ease
+.counter{
+ position:fixed;bottom:22px;right:30px;
+ color:#b6c9c1;font-size:12px;
+ letter-spacing:2px;z-index:20
 }
-.reveal.show{opacity:1;transform:translateY(0)}
-@media(max-width:950px){
-.domains{grid-template-columns:repeat(2,1fr)}
+.controls{
+ position:fixed;top:22px;right:25px;
+ z-index:30;display:flex;gap:10px
+}
+.controls button{
+ padding:10px 15px;
+ background:#10201d;border:1px solid #58f2d855;
+ color:white;cursor:pointer
 }
 @media(max-width:650px){
-nav{padding:16px 5%}
-.links{gap:10px;font-size:9px}
-.logo{font-size:12px}
-.hero h1{letter-spacing:-3px}
-.orbit{width:90vw;height:90vw}
-section{padding:75px 6%}
-.welcome-card{padding:28px}
-.domains,.members,.credits{grid-template-columns:1fr}
-.team-title h2{letter-spacing:3px}
-.btn-outline{margin:12px 0 0}
+ .scene{padding:18px}
+ h1{letter-spacing:-3px}
+ .kicker{letter-spacing:3px;font-size:10px}
+ .team-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+ .member{padding:14px 7px}
+ .member h3{font-size:13px}
+ .member small{font-size:9px}
+ .faculty{grid-template-columns:1fr;gap:8px}
+ .faculty div{padding:12px}
+ .domain-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+ .domain:last-child{grid-column:span 2}
+ .domain{min-height:100px}
+ .scene:before{width:95vw;height:95vw}
+ .scene:after{width:75vw;height:75vw}
 }
 </style>
 </head>
@@ -218,180 +178,239 @@ section{padding:75px 6%}
 
 <canvas id="particles"></canvas>
 
-<nav>
- <a href="#home" class="logo">CHEM<span>NOVA</span> X</a>
- <div class="links">
-  <a href="#welcome">WELCOME</a>
-  <a href="#domains">DOMAINS</a>
-  <a href="#team">TEAM</a>
- </div>
-</nav>
+<audio id="bgm" loop preload="auto">
+ <source src="bgm.mp3" type="audio/mpeg">
+</audio>
 
-<header class="hero" id="home">
- <div class="orbit"></div>
- <div class="hero-content">
-  <div class="eyebrow">NEHRU INSTITUTE OF TECHNOLOGY</div>
-  <h1>CHEM<span>NOVA X</span></h1>
-  <div class="hero-sub">CHEMISTRY · TECHNOLOGY · INNOVATION</div>
-  <p>
-   Discover the science behind the materials, energy,
-   reactions and technologies that shape our world.
-   An academic journey powered by curiosity and innovation.
-  </p>
-  <div class="eyebrow">PRESENTED BY CYBER DEMONS</div>
-  <br><br>
-  <a class="btn" href="#welcome">ENTER EXPERIENCE ↗</a>
-  <a class="btn btn-outline" href="#team">MEET THE TEAM</a>
- </div>
-</header>
+<div class="controls">
+ <button onclick="toggleMusic()" id="musicBtn">♫ SOUND ON</button>
+ <button onclick="togglePause()" id="pauseBtn">Ⅱ PAUSE</button>
+</div>
 
-<section class="welcome" id="welcome">
- <div class="welcome-card reveal">
-  <div class="eyebrow">INSTITUTIONAL WELCOME</div>
-  <h2>A Warm Welcome from Our Principal</h2>
+<!-- SCENE 1 -->
+<section class="scene active">
+ <div class="content">
+  <div class="kicker">NEHRU INSTITUTE OF TECHNOLOGY</div>
+  <div class="line"></div>
+  <div class="large gold">PRESENTED BY</div>
+  <h1 style="margin:30px 0">CYBER<span class="gradient">DEMONS</span></h1>
+  <div class="line"></div>
+  <p>SCIENCE · CURIOSITY · INNOVATION</p>
+  <div class="kicker">A NEW ACADEMIC EXPERIENCE · 2026</div>
+ </div>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene">
+ <div class="content">
+  <div class="kicker">A MESSAGE FROM OUR INSTITUTION</div>
+  <div class="large gold">A WARM WELCOME</div>
+  <h2>Dr. M. Sivaraja</h2>
+  <div class="line"></div>
+  <div class="large">PRINCIPAL</div>
   <p>
-   Welcome to CHEMNOVA X, an academic initiative by the
-   students of Nehru Institute of Technology.
-   This project reflects scientific curiosity, collaborative
-   learning and practical exploration. May this experience
-   inspire students to understand how chemistry connects
-   fundamental principles with real-world technology.
+   Welcome to CHEMNOVA X. May this academic initiative
+   encourage scientific curiosity, collaborative learning
+   and practical exploration. Let us discover how chemistry
+   connects fundamental science with the technologies
+   shaping our world.
   </p>
-  <div class="signature">
-   Dr. M. Sivaraja<br>
-   <span style="color:#a9bbb4;font-weight:normal">
-    Principal · Nehru Institute of Technology
-   </span>
+  <div class="gold">NEHRU INSTITUTE OF TECHNOLOGY</div>
+ </div>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene">
+ <div class="content">
+  <div class="kicker">THE SCIENCE OF A NEW GENERATION</div>
+  <h1>CHEM<span class="gradient">NOVA X</span></h1>
+  <div class="line"></div>
+  <div class="large">CHEMISTRY × TECHNOLOGY</div>
+  <p>
+   An exploration of materials, water systems,
+   electrochemical processes, corrosion science
+   and energy resources.
+  </p>
+  <div class="kicker">U23CY101 · CYBER DEMONS</div>
+ </div>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene">
+ <div class="content">
+  <div class="kicker">FIVE SCIENTIFIC DOMAINS</div>
+  <h2>EXPLORE THE UNIVERSE</h2>
+  <div class="domain-grid">
+   <div class="domain"><b>01</b><span>WATER TECHNOLOGY</span></div>
+   <div class="domain"><b>02</b><span>POLYMERS</span></div>
+   <div class="domain"><b>03</b><span>ELECTROCHEMISTRY</span></div>
+   <div class="domain"><b>04</b><span>CORROSION</span></div>
+   <div class="domain"><b>05</b><span>FUELS</span></div>
   </div>
+  <p>Five fields. Connected by the power of chemistry.</p>
  </div>
 </section>
 
-<section id="domains">
- <div class="heading reveal">
-  <small>EXPLORE THE SCIENTIFIC UNIVERSE</small>
-  <h2>Five Core Domains</h2>
-  <p>Explore the five academic areas of CHEMNOVA X.</p>
- </div>
- <div class="domains">
-  <article class="domain reveal">
-   <small>01 / WATER</small>
-   <h3>Water Technology</h3>
-   <p>Water quality, purification, treatment and sustainable management.</p>
-  </article>
-  <article class="domain reveal">
-   <small>02 / MATERIALS</small>
-   <h3>Polymers</h3>
-   <p>Polymer structures, properties, applications and modern materials.</p>
-  </article>
-  <article class="domain reveal">
-   <small>03 / ENERGY</small>
-   <h3>Electrochemistry</h3>
-   <p>Electrochemical cells, electrode processes and energy conversion.</p>
-  </article>
-  <article class="domain reveal">
-   <small>04 / PROTECTION</small>
-   <h3>Corrosion</h3>
-   <p>Corrosion mechanisms, prevention and material protection.</p>
-  </article>
-  <article class="domain reveal">
-   <small>05 / POWER</small>
-   <h3>Fuels</h3>
-   <p>Fuel characteristics, combustion and energy resources.</p>
-  </article>
- </div>
-</section>
-
-<section class="team" id="team">
- <div class="heading reveal">
-  <small>THE PEOPLE BEHIND THE PROJECT</small>
-  <h2>Meet the Team</h2>
- </div>
- <div class="team-title reveal">
-  <h2>CYBER DEMONS</h2>
+<!-- SCENE 5 -->
+<section class="scene">
+ <div class="content">
+  <div class="kicker">THE PEOPLE BEHIND THE PROJECT</div>
+  <h2 class="gold">CYBER DEMONS</h2>
+  <div class="team-grid">
+   <div class="member"><h3>Sabarish P</h3><small>721026205032 · Developer</small></div>
+   <div class="member"><h3>Ezhilan S</h3><small>721026205009</small></div>
+   <div class="member"><h3>Janani A</h3><small>721026205014</small></div>
+   <div class="member"><h3>Kayal E</h3><small>721026205017</small></div>
+   <div class="member"><h3>Maha Shakthi M</h3><small>721026205020</small></div>
+   <div class="member"><h3>Radhipriya K</h3><small>721026205029</small></div>
+  </div>
   <p>ONE TEAM · ONE VISION · ONE PROJECT</p>
  </div>
+</section>
 
- <div class="members">
-  <div class="member reveal">
-   <div class="avatar">SP</div>
-   <div><h3>Sabarish P</h3><p>721026205032 · Project Developer</p></div>
+<!-- SCENE 6 -->
+<section class="scene">
+ <div class="content">
+  <div class="kicker">WITH GUIDANCE AND SUPPORT</div>
+  <h2>OUR FACULTY</h2>
+  <div class="faculty">
+   <div><small>PRINCIPAL</small><b>Dr. M. Sivaraja</b></div>
+   <div><small>HEAD OF DEPARTMENT</small><b>Dr. K. Parimala Gandhi</b></div>
+   <div><small>PROJECT ADVISOR</small><b>Dr. P. Selvakumar</b></div>
   </div>
-  <div class="member reveal">
-   <div class="avatar">EZ</div>
-   <div><h3>Ezhilan S</h3><p>721026205009 · Team Member</p></div>
-  </div>
-  <div class="member reveal">
-   <div class="avatar">JA</div>
-   <div><h3>Janani A</h3><p>721026205014 · Team Member</p></div>
-  </div>
-  <div class="member reveal">
-   <div class="avatar">KE</div>
-   <div><h3>Kayal E</h3><p>721026205017 · Team Member</p></div>
-  </div>
-  <div class="member reveal">
-   <div class="avatar">MM</div>
-   <div><h3>Maha Shakthi M</h3><p>721026205020 · Team Member</p></div>
-  </div>
-  <div class="member reveal">
-   <div class="avatar">RK</div>
-   <div><h3>Radhipriya K</h3><p>721026205029 · Team Member</p></div>
-  </div>
- </div>
-
- <div class="credits">
-  <div class="credit reveal">
-   <small>PRINCIPAL</small>
-   <strong>Dr. M. Sivaraja</strong>
-  </div>
-  <div class="credit reveal">
-   <small>HEAD OF DEPARTMENT</small>
-   <strong>Dr. K. Parimala Gandhi</strong>
-  </div>
-  <div class="credit reveal">
-   <small>PROJECT ADVISOR</small>
-   <strong>Dr. P. Selvakumar</strong>
-  </div>
+  <div class="line"></div>
+  <p>With gratitude for their guidance and encouragement.</p>
  </div>
 </section>
 
-<section class="launch">
- <div class="reveal">
-  <div class="eyebrow">THE EXPERIENCE BEGINS HERE</div>
-  <h2>Ready to Explore?</h2>
+<!-- SCENE 7 -->
+<section class="scene">
+ <div class="content">
+  <div class="kicker">THE EXPERIENCE BEGINS NOW</div>
+  <h1>PROJECT<span class="gradient">LAUNCH</span></h1>
+  <div class="line"></div>
+  <h2 class="gold">CHEMNOVA X</h2>
   <p>
-   Enter the world of CHEMNOVA X.<br>
-   Discover chemistry. Understand technology. Explore innovation.
+   DISCOVER CHEMISTRY.<br>
+   UNDERSTAND TECHNOLOGY.<br>
+   EXPLORE INNOVATION.
   </p>
-  <button class="btn" onclick="launchProject()">
-   LAUNCH CHEMNOVA X ↗
-  </button>
-  <p id="launchMessage" style="margin-top:20px;font-size:12px"></p>
+  <a class="launch-button" href="YOUR_PROJECT_URL">
+   ENTER CHEMNOVA X ↗
+  </a>
+  <p class="kicker" style="margin-top:40px">
+   DESIGNED & DEVELOPED BY SABARISH P
+  </p>
+  <div class="gold">CYBER DEMONS · 2026</div>
  </div>
 </section>
 
-<footer>
- <strong>CHEMNOVA X</strong> · A CYBER DEMONS PROJECT<br>
- DESIGNED & DEVELOPED BY SABARISH P<br>
- NEHRU INSTITUTE OF TECHNOLOGY · 2026
-</footer>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter">01 / 07</div>
 
 <script>
-// Animated scientific particle field
+// CINEMATIC AUTOMATIC SCENE CONTROLLER
+const scenes=[...document.querySelectorAll(".scene")];
+const progress=document.getElementById("progress");
+const counter=document.getElementById("counter");
+const bgm=document.getElementById("bgm");
+
+let current=0;
+let elapsed=0;
+let paused=false;
+let musicStarted=false;
+const DURATION=15000;
+
+function showScene(index){
+ scenes.forEach((scene,i)=>{
+  scene.classList.toggle("active",i===index);
+ });
+ current=index;
+ elapsed=0;
+ counter.textContent=
+ String(index+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");
+ progress.style.width="0%";
+}
+
+function nextScene(){
+ if(current<scenes.length-1){
+  showScene(current+1);
+ }else{
+  // Keep the final launch screen visible.
+  clearInterval(timer);
+ }
+}
+
+function startMusic(){
+ if(!musicStarted){
+  bgm.volume=0.65;
+  bgm.play().then(()=>{
+   musicStarted=true;
+   document.getElementById("musicBtn").textContent="♫ SOUND ON";
+  }).catch(()=>{
+   document.getElementById("musicBtn").textContent="♫ ENABLE SOUND";
+  });
+ }
+}
+
+function toggleMusic(){
+ if(bgm.paused){
+  bgm.play().then(()=>{
+   musicStarted=true;
+   document.getElementById("musicBtn").textContent="♫ SOUND ON";
+  }).catch(()=>{});
+ }else{
+  bgm.pause();
+  document.getElementById("musicBtn").textContent="♫ SOUND OFF";
+ }
+}
+
+function togglePause(){
+ paused=!paused;
+ document.getElementById("pauseBtn").textContent=
+ paused?"▶ RESUME":"Ⅱ PAUSE";
+ if(!paused)startMusic();
+}
+
+document.addEventListener("click",()=>{
+ if(!musicStarted)startMusic();
+},{once:true});
+
+let last=performance.now();
+
+function update(now){
+ const delta=now-last;
+ last=now;
+
+ if(!paused && current<scenes.length-1){
+  elapsed+=delta;
+  progress.style.width=Math.min(100,elapsed/DURATION*100)+"%";
+
+  if(elapsed>=DURATION){
+   nextScene();
+  }
+ }
+ requestAnimationFrame(update);
+}
+requestAnimationFrame(update);
+
+// PARTICLE BACKGROUND
 const canvas=document.getElementById("particles");
 const ctx=canvas.getContext("2d");
-let particles=[],w,h;
+let w,h,particles=[];
 
 function resize(){
  w=canvas.width=innerWidth;
  h=canvas.height=innerHeight;
- particles=Array.from({length:Math.min(110,Math.floor(w/10))},()=>({
+ particles=Array.from({length:90},()=>({
   x:Math.random()*w,
   y:Math.random()*h,
-  r:Math.random()*1.8+.4,
-  speed:Math.random()*.35+.08,
-  alpha:Math.random()*.5+.2
+  r:Math.random()*2+.3,
+  speed:Math.random()*.4+.1,
+  alpha:Math.random()*.5+.15
  }));
 }
+
 function animate(){
  ctx.clearRect(0,0,w,h);
  particles.forEach(p=>{
@@ -399,35 +418,15 @@ function animate(){
   if(p.y<0){p.y=h;p.x=Math.random()*w}
   ctx.beginPath();
   ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-  ctx.fillStyle=`rgba(85,234,210,${p.alpha})`;
+  ctx.fillStyle=`rgba(88,242,216,${p.alpha})`;
   ctx.fill();
  });
  requestAnimationFrame(animate);
 }
+
 addEventListener("resize",resize);
 resize();
 animate();
-
-// Scroll reveal animations
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("show");
-   observer.unobserve(entry.target);
-  }
- });
-},{threshold:.12});
-
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-
-// Launch interaction
-function launchProject(){
- document.getElementById("launchMessage").textContent=
- "WELCOME TO CHEMNOVA X · CYBER DEMONS";
- document.getElementById("welcome").scrollIntoView({
-  behavior:"smooth"
- });
-}
 </script>
 </body>
 </html>
